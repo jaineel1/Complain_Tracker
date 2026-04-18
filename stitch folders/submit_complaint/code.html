@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Submit Complaint - ComplainTracker AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#7e3000",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "primary": "#3525cd",
+                        "secondary-fixed": "#71f8e4",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "on-surface": "#0b1c30",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#0f0069",
+                        "outline": "#777587",
+                        "background": "#f8f9ff",
+                        "on-surface-variant": "#464555",
+                        "tertiary-container": "#a44100",
+                        "surface-container": "#e5eeff",
+                        "surface-container-low": "#eff4ff",
+                        "secondary": "#006b5f",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary-container": "#006f64",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "inverse-surface": "#213145",
+                        "surface-tint": "#4d44e3",
+                        "outline-variant": "#c7c4d8",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-background": "#0b1c30",
+                        "primary-container": "#4f46e5",
+                        "on-primary-container": "#dad7ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-secondary-fixed-variant": "#005048",
+                        "on-tertiary-fixed": "#351000",
+                        "secondary-container": "#6df5e1",
+                        "on-secondary-fixed": "#00201c",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-primary": "#c3c0ff",
+                        "surface": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9ff; color: #0b1c30; }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'Manrope', sans-serif; }
+        .glass-panel { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(199, 196, 216, 0.3); }
+        .ai-glow { box-shadow: -4px 0 0 #006b5f, 0 12px 32px rgba(15, 23, 42, 0.06); }
+        .ghost-border { outline: 1px solid rgba(199, 196, 216, 0.15); }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-[#eff4ff] dark:bg-slate-900 hidden md:flex flex-col h-full p-4 gap-2 z-50">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-black tracking-tighter text-[#3525cd] dark:text-[#4F46E5] font-headline">ComplainTracker</h1>
+<p class="text-xs text-on-surface-variant font-body">AI Editorial Intelligence</p>
+</div>
+<button class="w-full mb-6 bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-md py-3 px-4 font-label font-medium flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">add_box</span>
+            Submit Complaint
+        </button>
+<div class="flex-1 overflow-y-auto space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">list_alt</span>
+                All Complaints
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-[#ffffff] dark:bg-slate-800 text-[#3525cd] dark:text-[#4F46E5] rounded-lg shadow-sm active:translate-x-1 duration-200 font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_box</span>
+                Submit Complaint
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">insights</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">timer</span>
+                SLA Monitoring
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+                Notifications
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">assessment</span>
+                Reports
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+                Settings
+            </a>
+</div>
+<div class="mt-auto space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help</span>
+                Help Center
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar (Mobile only for layout, hiding standard top nav as per semantic shell mandate for destination logic, but providing mobile header) -->
+<header class="md:hidden flex justify-between items-center px-6 w-full h-16 sticky top-0 z-40 bg-[#f8f9ff] dark:bg-slate-950 font-['Manrope'] text-sm tracking-tight text-[#3525cd] dark:text-[#4F46E5]">
+<h1 class="text-xl font-bold text-[#3525cd] dark:text-[#4F46E5]">ComplainTracker AI</h1>
+<div class="flex gap-4">
+<button class="hover:bg-[#eff4ff] dark:hover:bg-slate-800 transition-colors p-2 rounded-full active:scale-95 duration-150 text-slate-500 dark:text-slate-400"><span class="material-symbols-outlined">notifications</span></button>
+<button class="hover:bg-[#eff4ff] dark:hover:bg-slate-800 transition-colors p-2 rounded-full active:scale-95 duration-150 text-slate-500 dark:text-slate-400"><span class="material-symbols-outlined">settings</span></button>
+</div>
+</header>
+<!-- Canvas -->
+<div class="flex-1 overflow-y-auto p-6 md:p-12 pb-24 md:pb-12 bg-background">
+<div class="max-w-4xl mx-auto space-y-12">
+<!-- Header -->
+<div class="space-y-4">
+<h2 class="text-4xl md:text-5xl font-headline font-bold text-on-surface tracking-tight">Submit Complaint</h2>
+<p class="text-on-surface-variant font-body text-lg max-w-2xl">Enter the raw complaint details below. Our AI Editorial Engine will instantly categorize, prioritize, and generate actionable insights.</p>
+</div>
+<!-- Input Canvas -->
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-[0px_12px_32px_rgba(15,23,42,0.06)] space-y-8 ghost-border">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="md:col-span-2 space-y-3">
+<label class="block font-label text-sm uppercase tracking-wider text-on-surface-variant font-semibold" for="complaint-text">Raw Complaint Data</label>
+<textarea class="w-full bg-surface-container border-none rounded-lg p-4 font-body text-on-surface focus:ring-0 focus:bg-surface-container-lowest focus:outline focus:outline-2 focus:outline-primary/20 transition-all resize-none placeholder:text-outline" id="complaint-text" placeholder="Paste or type the customer's exact words here..." rows="8"></textarea>
+</div>
+<div class="space-y-6">
+<div class="space-y-3">
+<label class="block font-label text-sm uppercase tracking-wider text-on-surface-variant font-semibold" for="source">Source Channel</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container border-none rounded-lg p-4 font-body text-on-surface focus:ring-0 focus:bg-surface-container-lowest focus:outline focus:outline-2 focus:outline-primary/20 transition-all cursor-pointer" id="source">
+<option value="web">Web Portal</option>
+<option value="email">Email</option>
+<option value="call">Phone Call</option>
+<option value="social">Social Media</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="space-y-3">
+<label class="block font-label text-sm uppercase tracking-wider text-on-surface-variant font-semibold" for="customer-id">Customer ID (Optional)</label>
+<input class="w-full bg-surface-container border-none rounded-lg p-4 font-body text-on-surface focus:ring-0 focus:bg-surface-container-lowest focus:outline focus:outline-2 focus:outline-primary/20 transition-all placeholder:text-outline" id="customer-id" placeholder="e.g. CUST-8492" type="text"/>
+</div>
+</div>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary font-headline font-semibold py-3 px-8 rounded-md shadow-md hover:shadow-lg transition-all flex items-center gap-2 group">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform">model_training</span>
+                            Analyze Complaint
+                        </button>
+</div>
+</div>
+<!-- AI Output Canvas (Simulated State) -->
+<div class="space-y-6 opacity-90">
+<h3 class="text-2xl font-headline font-bold text-on-surface flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                        Intelligence Output
+                    </h3>
+<div class="bg-surface-container-lowest rounded-xl p-8 ai-glow flex flex-col gap-8 relative overflow-hidden">
+<!-- Decorative background subtle element -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary-container/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+<!-- Top row stats -->
+<div class="flex flex-wrap gap-4 items-center">
+<div class="bg-tertiary-container text-on-tertiary-fixed-variant px-4 py-2 rounded-full font-label text-sm font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+                                Priority: Medium
+                            </div>
+<div class="bg-surface-variant text-on-surface px-4 py-2 rounded-full font-label text-sm font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">category</span>
+                                Category: Billing Dispute
+                            </div>
+<div class="ml-auto flex items-center gap-2 text-secondary font-headline font-bold text-lg">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                94% Confidence
+                            </div>
+</div>
+<!-- Explanation text -->
+<div class="space-y-3 relative z-10">
+<h4 class="font-headline text-lg font-semibold text-on-surface">AI Analysis Summary</h4>
+<p class="font-body text-on-surface-variant leading-relaxed text-base">
+                                The customer is expressing frustration regarding a recent charge of $45.99 on their statement. The language indicates confusion rather than anger, suggesting they may not have recognized an auto-renewal for the premium subscription tier. Tone analysis indicates mild agitation. 
+                            </p>
+</div>
+<!-- Recommendations Bento -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-surface-dim">
+<div class="space-y-4">
+<h4 class="font-headline text-lg font-semibold text-on-surface">Recommended Actions</h4>
+<ul class="space-y-3 font-body text-on-surface-variant">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">check</span>
+<span>Issue partial refund for unused days ($12.50).</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">check</span>
+<span>Send macro template: <em>"Subscription Renewal Clarification"</em>.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">check</span>
+<span>Route ticket to Tier 1 Billing Support queue.</span>
+</li>
+</ul>
+</div>
+<div class="flex flex-col justify-end gap-3 h-full">
+<button class="w-full bg-secondary-container text-on-secondary-container font-headline font-semibold py-3 px-4 rounded-md shadow-sm hover:bg-secondary-fixed-dim transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+                                    Accept &amp; Execute Actions
+                                </button>
+<div class="flex gap-3">
+<button class="flex-1 bg-transparent text-primary hover:bg-primary-fixed/20 font-headline font-semibold py-2 px-4 rounded-md transition-colors ghost-border">
+                                        Modify
+                                    </button>
+<button class="flex-1 bg-transparent text-error hover:bg-error-container/50 font-headline font-semibold py-2 px-4 rounded-md transition-colors ghost-border">
+                                        Mark Incorrect
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

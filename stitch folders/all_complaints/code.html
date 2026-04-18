@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>All Complaints - ComplainTracker AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#7e3000",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "primary": "#3525cd",
+                        "secondary-fixed": "#71f8e4",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "on-surface": "#0b1c30",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#0f0069",
+                        "outline": "#777587",
+                        "background": "#f8f9ff",
+                        "on-surface-variant": "#464555",
+                        "tertiary-container": "#a44100",
+                        "surface-container": "#e5eeff",
+                        "surface-container-low": "#eff4ff",
+                        "secondary": "#006b5f",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary-container": "#006f64",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "inverse-surface": "#213145",
+                        "surface-tint": "#4d44e3",
+                        "outline-variant": "#c7c4d8",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-background": "#0b1c30",
+                        "primary-container": "#4f46e5",
+                        "on-primary-container": "#dad7ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-secondary-fixed-variant": "#005048",
+                        "on-tertiary-fixed": "#351000",
+                        "secondary-container": "#6df5e1",
+                        "on-secondary-fixed": "#00201c",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-primary": "#c3c0ff",
+                        "surface": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#eff4ff] dark:bg-slate-900 hidden md:flex flex-col p-4 gap-2 border-none">
+<div class="px-4 py-6">
+<h1 class="text-lg font-black tracking-tighter text-[#3525cd] dark:text-[#4F46E5] font-headline">ComplainTracker</h1>
+<p class="text-xs text-on-surface-variant font-body">AI Editorial Intelligence</p>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-lg py-2.5 px-4 flex items-center justify-center gap-2 font-headline font-semibold text-sm shadow-[0px_4px_12px_rgba(53,37,205,0.2)] mb-4 hover:shadow-[0px_6px_16px_rgba(53,37,205,0.3)] transition-all">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">add_box</span>
+            Submit Complaint
+        </button>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem] rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 bg-[#ffffff] dark:bg-slate-800 text-[#3525cd] dark:text-[#4F46E5] rounded-lg shadow-sm font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">list_alt</span>
+                All Complaints
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem] rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl">add_box</span>
+                Submit Complaint
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem] rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl">insights</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem] rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl">timer</span>
+                SLA Monitoring
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem] rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl">notifications</span>
+                Notifications
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem] rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl">assessment</span>
+                Reports
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem] rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-auto space-y-1 pt-4 border-t border-outline-variant/15">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem] rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl">help</span>
+                Help Center
+            </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem] rounded-lg" href="#">
+<span class="material-symbols-outlined text-xl">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col h-screen overflow-hidden bg-background">
+<!-- TopNavBar (Mobile Only) -->
+<header class="w-full h-16 sticky top-0 z-40 bg-[#f8f9ff] dark:bg-slate-950 flex justify-between items-center px-6 w-full md:hidden border-none shadow-none">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#3525cd] dark:text-[#4F46E5]">menu</span>
+<span class="text-xl font-bold text-[#3525cd] dark:text-[#4F46E5] font-headline tracking-tight">ComplainTracker AI</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#3525cd] dark:text-[#4F46E5] hover:bg-[#eff4ff] dark:hover:bg-slate-800 transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant/20" data-alt="close up portrait of a smiling man with short hair wearing a blue shirt against a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZN3_at6uSRvkMjhbZajEqseFNi-gZbhxRqUmwLU6_uqoNS5XlZnmzQ78A6b6E3ttSLcmVQrp-3Q1ocJYWNtKmJFVwT-mxdFDIZClB3iqSghOnHOw7Y1_mGh4Eg4MX71ZxVDr28HC54TbCifZC0XiK_obHVJBS-ZOEhBJCN6BodLlWW1j_4I90GZEbdqDQUsj3I8oBgo7yMGcMdKVBiWKWL_xZ8kl4baKNckldvlUpeb-RcL9qcpJyN3WWZxlgmQ3Olnz6VqPqYao"/>
+</div>
+</header>
+<!-- Canvas -->
+<div class="flex-1 overflow-y-auto p-4 md:p-8 lg:p-10 space-y-8">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="font-headline text-4xl font-bold text-on-surface tracking-tight mb-2">All Complaints</h2>
+<p class="font-body text-on-surface-variant text-sm">Review, filter, and act on AI-processed complaints.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-secondary-container text-on-secondary-container px-4 py-2.5 rounded-lg font-headline font-semibold text-sm flex items-center gap-2 hover:bg-secondary-container/80 transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+                        Export
+                    </button>
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-5 py-2.5 rounded-lg font-headline font-semibold text-sm flex items-center gap-2 shadow-[0px_4px_12px_rgba(53,37,205,0.2)] hover:shadow-[0px_6px_16px_rgba(53,37,205,0.3)] transition-all">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">add</span>
+                        New Complaint
+                    </button>
+</div>
+</div>
+<!-- AI Insight Banner -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0px_12px_32px_rgba(15,23,42,0.06)] border-l-4 border-secondary flex gap-4 items-start relative overflow-hidden group hover:bg-surface-container-low/30 transition-colors">
+<div class="bg-secondary-container/30 p-2.5 rounded-full mt-1 flex-shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<div>
+<h3 class="font-headline text-lg font-bold text-on-surface mb-1">AI Actionable Insight</h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">We've detected a 15% spike in <span class="font-semibold text-on-surface">"Billing Issue"</span> complaints in the last 48 hours. Most are related to the recent subscription tier update. Consider prioritizing these tickets.</p>
+</div>
+<button class="absolute top-4 right-4 text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+<!-- Toolbar: Search & Filters -->
+<div class="flex flex-col lg:flex-row gap-4 bg-surface-container-lowest p-4 rounded-xl shadow-[0px_12px_32px_rgba(15,23,42,0.03)]">
+<!-- Search -->
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest font-body text-sm text-on-surface placeholder:text-outline transition-all" placeholder="Search by ID, keyword, or customer..." type="text"/>
+</div>
+<!-- Filters -->
+<div class="flex gap-3 overflow-x-auto pb-1 lg:pb-0 hide-scrollbar">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container hover:bg-surface-container-high rounded-lg font-body text-sm text-on-surface whitespace-nowrap transition-colors border border-outline-variant/15">
+<span class="material-symbols-outlined text-[18px]">category</span>
+                        Category: All
+                        <span class="material-symbols-outlined text-[18px]">arrow_drop_down</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container hover:bg-surface-container-high rounded-lg font-body text-sm text-on-surface whitespace-nowrap transition-colors border border-outline-variant/15">
+<span class="material-symbols-outlined text-[18px]">flag</span>
+                        Priority: All
+                        <span class="material-symbols-outlined text-[18px]">arrow_drop_down</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container hover:bg-surface-container-high rounded-lg font-body text-sm text-on-surface whitespace-nowrap transition-colors border border-outline-variant/15">
+<span class="material-symbols-outlined text-[18px]">donut_large</span>
+                        Status: Open
+                        <span class="material-symbols-outlined text-[18px]">arrow_drop_down</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-2 text-primary hover:bg-primary-fixed/20 rounded-lg font-body text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        More
+                    </button>
+</div>
+</div>
+<!-- Data List -->
+<div class="space-y-2">
+<!-- List Header (Hidden on mobile) -->
+<div class="hidden md:grid grid-cols-12 gap-4 px-6 py-3 bg-surface-dim/30 rounded-lg font-label text-xs font-semibold text-on-surface-variant uppercase tracking-wider">
+<div class="col-span-2 flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">ID &amp; Date <span class="material-symbols-outlined text-[16px]">arrow_downward</span></div>
+<div class="col-span-4">Complaint Overview</div>
+<div class="col-span-2">Classification</div>
+<div class="col-span-2">Assigned To</div>
+<div class="col-span-2 text-right">Actions</div>
+</div>
+<!-- List Items -->
+<!-- Item 1: High Priority -->
+<div class="group grid grid-cols-1 md:grid-cols-12 gap-4 items-center px-4 py-5 md:px-6 bg-surface-container-lowest hover:bg-surface-container-high rounded-xl transition-all shadow-[0px_4px_12px_rgba(15,23,42,0.02)] border border-outline-variant/10">
+<div class="col-span-1 md:col-span-2 flex flex-col">
+<span class="font-headline font-bold text-on-surface">#CMP-8492</span>
+<span class="font-body text-xs text-on-surface-variant">Oct 24, 09:12 AM</span>
+</div>
+<div class="col-span-1 md:col-span-4 flex flex-col pr-4">
+<span class="font-headline font-semibold text-on-surface text-sm line-clamp-1 group-hover:text-primary transition-colors">Account arbitrarily suspended</span>
+<span class="font-body text-xs text-on-surface-variant line-clamp-1 mt-0.5">I logged in this morning and got a message saying my account is locked without any prior warning or reason. Need this fixed ASAP.</span>
+</div>
+<div class="col-span-1 md:col-span-2 flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-[10px] font-bold uppercase tracking-wide w-max">
+                            High Priority
+                        </span>
+<span class="font-body text-xs text-on-surface-variant w-max bg-surface-container px-2 py-1 rounded-md">Account Access</span>
+</div>
+<div class="col-span-1 md:col-span-2 flex items-center gap-2 mt-2 md:mt-0">
+<img alt="Sarah J." class="w-6 h-6 rounded-full border border-outline-variant/30" data-alt="headshot of a smiling young woman with dark hair against a gray background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDAeLGSAsgMiwdn70RAhOXxuojTfnD9zz5ti-UX20aubi97U4SRYLaWi1WeGWFTwIz8X6tXWNBZLchkvrnbD2i6kKHUT_2GZS0oLXoi5QJGQCEbIkTKkoVH9cTz7d1hrL19Gnp6S7RhsB9GFBtqCi8qlb6v5GLK5qQYT69hr9rEnAmfr92DRZa4eQvUnegwBKgin9r1XgczGAk2MEyAaOCXgH6DjY6hIgyIEz-o6PwuwnPsVXSP0ANa9qz3aG-aggTaspkllca9IM"/>
+<span class="font-body text-sm text-on-surface font-medium">Sarah J.</span>
+</div>
+<div class="col-span-1 md:col-span-2 flex justify-between md:justify-end items-center mt-4 md:mt-0 gap-2">
+<span class="md:hidden inline-flex items-center px-2 py-1 rounded-md bg-tertiary-container/10 text-tertiary font-label text-[11px] font-semibold">Open</span>
+<button class="bg-primary/10 text-primary hover:bg-primary-fixed/40 px-4 py-2 rounded-lg font-headline font-semibold text-sm transition-colors w-full md:w-auto">
+                            Review
+                        </button>
+</div>
+</div>
+<!-- Item 2: Medium Priority -->
+<div class="group grid grid-cols-1 md:grid-cols-12 gap-4 items-center px-4 py-5 md:px-6 bg-surface-container-lowest hover:bg-surface-container-high rounded-xl transition-all shadow-[0px_4px_12px_rgba(15,23,42,0.02)] border border-outline-variant/10">
+<div class="col-span-1 md:col-span-2 flex flex-col">
+<span class="font-headline font-bold text-on-surface">#CMP-8491</span>
+<span class="font-body text-xs text-on-surface-variant">Oct 24, 08:45 AM</span>
+</div>
+<div class="col-span-1 md:col-span-4 flex flex-col pr-4">
+<span class="font-headline font-semibold text-on-surface text-sm line-clamp-1 group-hover:text-primary transition-colors">Double charge on credit card</span>
+<span class="font-body text-xs text-on-surface-variant line-clamp-1 mt-0.5">My statement shows two identical charges of $49.99 for the Pro plan this month. Please refund the duplicate.</span>
+</div>
+<div class="col-span-1 md:col-span-2 flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-fixed-variant font-label text-[10px] font-bold uppercase tracking-wide w-max">
+                            Medium Priority
+                        </span>
+<span class="font-body text-xs text-on-surface-variant w-max bg-surface-container px-2 py-1 rounded-md">Billing</span>
+</div>
+<div class="col-span-1 md:col-span-2 flex items-center gap-2 mt-2 md:mt-0">
+<div class="w-6 h-6 rounded-full bg-surface-variant border border-outline-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-outline">person</span>
+</div>
+<span class="font-body text-sm text-outline italic">Unassigned</span>
+</div>
+<div class="col-span-1 md:col-span-2 flex justify-between md:justify-end items-center mt-4 md:mt-0 gap-2">
+<span class="md:hidden inline-flex items-center px-2 py-1 rounded-md bg-tertiary-container/10 text-tertiary font-label text-[11px] font-semibold">Open</span>
+<button class="bg-primary/10 text-primary hover:bg-primary-fixed/40 px-4 py-2 rounded-lg font-headline font-semibold text-sm transition-colors w-full md:w-auto">
+                            Assign
+                        </button>
+</div>
+</div>
+<!-- Item 3: Low Priority -->
+<div class="group grid grid-cols-1 md:grid-cols-12 gap-4 items-center px-4 py-5 md:px-6 bg-surface-container-lowest hover:bg-surface-container-high rounded-xl transition-all shadow-[0px_4px_12px_rgba(15,23,42,0.02)] border border-outline-variant/10 opacity-75">
+<div class="col-span-1 md:col-span-2 flex flex-col">
+<span class="font-headline font-bold text-on-surface">#CMP-8488</span>
+<span class="font-body text-xs text-on-surface-variant">Oct 23, 04:20 PM</span>
+</div>
+<div class="col-span-1 md:col-span-4 flex flex-col pr-4">
+<span class="font-headline font-semibold text-on-surface text-sm line-clamp-1 group-hover:text-primary transition-colors">Feature request: Dark mode schedule</span>
+<span class="font-body text-xs text-on-surface-variant line-clamp-1 mt-0.5">It would be great if the dark mode could automatically switch based on system settings or a custom schedule.</span>
+</div>
+<div class="col-span-1 md:col-span-2 flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-[10px] font-bold uppercase tracking-wide w-max">
+                            Low Priority
+                        </span>
+<span class="font-body text-xs text-on-surface-variant w-max bg-surface-container px-2 py-1 rounded-md">Feature Request</span>
+</div>
+<div class="col-span-1 md:col-span-2 flex items-center gap-2 mt-2 md:mt-0">
+<img alt="David M." class="w-6 h-6 rounded-full border border-outline-variant/30" data-alt="headshot of a smiling man with a beard wearing a dark shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMqqstRtjyYsF7RuwO1VHHGwSV2UiIvWnZdr5iQZeBtmP8j8abUwzkDjAJyTTIAe2omnLM8XavGJIUEitVrjQEhTfon1akVXTV3tgJGndjBeyefVmZV0qyHVkpzgzdifQHBazPA__k1CKMvcPwHOiAjo2Q2zSh7uo5XlwgCl115Kxj3QTOmZkyij-KiQ5aGyme_u0hAZem-b0z1cNUSm-nEU7PdWhWlw-lvxO9IkDGbB3y541Bmbc041zn3rAtIsTZ6kQkHORmKbg"/>
+<span class="font-body text-sm text-on-surface font-medium">David M.</span>
+</div>
+<div class="col-span-1 md:col-span-2 flex justify-between md:justify-end items-center mt-4 md:mt-0 gap-2">
+<span class="md:hidden inline-flex items-center px-2 py-1 rounded-md bg-surface-variant text-on-surface-variant font-label text-[11px] font-semibold">In Progress</span>
+<button class="bg-transparent text-primary hover:bg-primary-fixed/20 px-4 py-2 rounded-lg font-headline font-semibold text-sm transition-colors w-full md:w-auto">
+                            View
+                        </button>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between py-4 px-2 border-t border-outline-variant/15 mt-4">
+<span class="font-body text-sm text-on-surface-variant">Showing 1 to 10 of 248 complaints</span>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

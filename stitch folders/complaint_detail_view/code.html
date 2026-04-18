@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ComplainTracker AI - Complaint Detail View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#7e3000",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "primary": "#3525cd",
+                        "secondary-fixed": "#71f8e4",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "on-surface": "#0b1c30",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#0f0069",
+                        "outline": "#777587",
+                        "background": "#f8f9ff",
+                        "on-surface-variant": "#464555",
+                        "tertiary-container": "#a44100",
+                        "surface-container": "#e5eeff",
+                        "surface-container-low": "#eff4ff",
+                        "secondary": "#006b5f",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary-container": "#006f64",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "inverse-surface": "#213145",
+                        "surface-tint": "#4d44e3",
+                        "outline-variant": "#c7c4d8",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-background": "#0b1c30",
+                        "primary-container": "#4f46e5",
+                        "on-primary-container": "#dad7ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-secondary-fixed-variant": "#005048",
+                        "on-tertiary-fixed": "#351000",
+                        "secondary-container": "#6df5e1",
+                        "on-secondary-fixed": "#00201c",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-primary": "#c3c0ff",
+                        "surface": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col h-full overflow-y-auto">
+<div class="flex-1 p-6 lg:p-8 max-w-7xl mx-auto w-full">
+<!-- Header -->
+<header class="mb-8 flex justify-between items-start">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-outline-variant cursor-pointer hover:text-primary transition-colors">arrow_back</span>
+<h1 class="font-headline font-bold text-3xl tracking-tight text-on-surface">Complaint #CMP-2023-0892</h1>
+</div>
+<p class="text-on-surface-variant text-sm font-medium pl-9">Submitted on Oct 24, 2023 at 14:32 PST</p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 rounded-md font-label text-sm font-medium text-primary hover:bg-primary-fixed/20 transition-colors bg-transparent">
+                            Escalate
+                        </button>
+<button class="px-5 py-2.5 rounded-md font-label text-sm font-medium text-on-primary bg-gradient-to-r from-primary to-primary-container shadow-[0px_4px_12px_rgba(53,37,205,0.2)] hover:opacity-90 transition-opacity">
+                            Resolve Issue
+                        </button>
+</div>
+</header>
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Left Column: Context & AI -->
+<div class="flex-1 flex flex-col gap-8">
+<!-- Original Complaint Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0px_12px_32px_rgba(15,23,42,0.06)]">
+<h2 class="font-headline font-semibold text-lg mb-4 text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">description</span>
+                                Original Submission
+                            </h2>
+<div class="bg-surface p-5 rounded-lg border border-outline-variant/15">
+<h3 class="font-headline font-bold text-base mb-2">Service Outage in Downtown Area</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4">
+                                    "I have been without internet service for over 6 hours now. I work from home and this is completely unacceptable. I called support earlier and they said it would be fixed in an hour, but nothing has happened. I expect a credit on my account for this downtime. The router just blinks red constantly. Please fix this immediately."
+                                </p>
+<div class="flex items-center gap-4 text-xs font-medium text-outline pt-4 border-t border-outline-variant/15">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">person</span> Sarah Jenkins</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">mail</span> s.jenkins@example.com</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">phone</span> (555) 019-8273</span>
+</div>
+</div>
+</div>
+<!-- AI Intelligence Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0px_12px_32px_rgba(15,23,42,0.06)] border-l-4 border-secondary relative overflow-hidden">
+<!-- Glassmorphism subtle glow effect -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-secondary-container/20 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex justify-between items-start mb-6 relative z-10">
+<h2 class="font-headline font-semibold text-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">psychology</span>
+                                    AI Editorial Intelligence
+                                </h2>
+<span class="text-xs font-semibold text-secondary tracking-wider uppercase bg-secondary-container/30 px-2 py-1 rounded">Confidence: 94%</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6 relative z-10">
+<div class="bg-surface-container-low p-4 rounded-lg">
+<span class="text-xs text-on-surface-variant font-semibold uppercase tracking-wider block mb-1">Predicted Category</span>
+<span class="font-headline font-bold text-on-surface text-lg">Technical Outage</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg">
+<span class="text-xs text-on-surface-variant font-semibold uppercase tracking-wider block mb-1">Sentiment Analysis</span>
+<span class="font-headline font-bold text-error text-lg">Highly Frustrated</span>
+</div>
+</div>
+<div class="relative z-10">
+<span class="text-xs text-on-surface-variant font-semibold uppercase tracking-wider block mb-2">AI Summary &amp; Next Steps</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                                    Customer is experiencing a prolonged outage (6+ hours) affecting remote work. Sentiment is highly negative due to perceived broken promises from a previous support call. 
+                                    <strong class="text-secondary block mt-2">Recommended Action:</strong> Prioritize dispatch to Downtown node. Issue standard 1-day SLA credit to account pre-emptively to mitigate churn risk.
+                                </p>
+</div>
+</div>
+<!-- Timeline / Activity -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0px_12px_32px_rgba(15,23,42,0.06)]">
+<h2 class="font-headline font-semibold text-lg mb-6 text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">history</span>
+                                Resolution Timeline
+                            </h2>
+<div class="relative pl-4 space-y-6 before:absolute before:inset-0 before:ml-[21px] before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-outline-variant/30 before:to-transparent">
+<!-- Item 1 -->
+<div class="relative flex items-start gap-4">
+<div class="absolute left-0 w-3 h-3 bg-secondary rounded-full mt-1.5 -ml-1.5 border-2 border-surface-container-lowest z-10"></div>
+<div class="flex-1 ml-4">
+<div class="bg-surface-container-low p-3 rounded-lg">
+<div class="flex justify-between items-center mb-1">
+<span class="font-headline font-semibold text-sm text-on-surface">Technician Dispatched</span>
+<span class="text-xs text-outline font-medium">10 mins ago</span>
+</div>
+<p class="text-xs text-on-surface-variant">Tech ID #8892 (Mike R.) assigned to node check in Downtown sector.</p>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="relative flex items-start gap-4">
+<div class="absolute left-0 w-3 h-3 bg-outline-variant rounded-full mt-1.5 -ml-1.5 border-2 border-surface-container-lowest z-10"></div>
+<div class="flex-1 ml-4">
+<div class="bg-surface p-3 rounded-lg border border-outline-variant/15">
+<div class="flex justify-between items-center mb-1">
+<span class="font-headline font-semibold text-sm text-on-surface">AI Triage Completed</span>
+<span class="text-xs text-outline font-medium">1 hour ago</span>
+</div>
+<p class="text-xs text-on-surface-variant">Automated categorization applied. Priority upgraded to High.</p>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="relative flex items-start gap-4">
+<div class="absolute left-0 w-3 h-3 bg-outline-variant rounded-full mt-1.5 -ml-1.5 border-2 border-surface-container-lowest z-10"></div>
+<div class="flex-1 ml-4">
+<div class="bg-surface p-3 rounded-lg border border-outline-variant/15">
+<div class="flex justify-between items-center mb-1">
+<span class="font-headline font-semibold text-sm text-on-surface">Complaint Created</span>
+<span class="text-xs text-outline font-medium">Oct 24, 14:32</span>
+</div>
+<p class="text-xs text-on-surface-variant">Submitted via Web Portal.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Controls & SLA -->
+<div class="w-full lg:w-80 flex flex-col gap-6">
+<!-- Status & Priority -->
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/10">
+<div class="mb-5">
+<label class="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-2">Current Status</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-container-lowest border border-outline-variant/20 rounded-md py-2.5 pl-4 pr-10 text-sm font-medium text-on-surface focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all shadow-sm">
+<option>Open - Investigating</option>
+<option>In Progress</option>
+<option>Pending Customer</option>
+<option>Resolved</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="mb-5">
+<label class="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-2">Priority Level</label>
+<div class="bg-error-container text-on-error-container px-3 py-2 rounded-md flex items-center justify-between">
+<span class="font-headline font-bold text-sm">Critical</span>
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-2">Assignee</label>
+<div class="flex items-center gap-3 bg-surface-container-lowest p-2 rounded-md border border-outline-variant/15 cursor-pointer hover:bg-surface-variant/50 transition-colors">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs">
+                                        NT
+                                    </div>
+<div class="flex-1">
+<p class="text-sm font-semibold text-on-surface">Network Team</p>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">swap_horiz</span>
+</div>
+</div>
+</div>
+<!-- SLA Timer -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0px_12px_32px_rgba(15,23,42,0.06)] text-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-error"></div>
+<h3 class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-2">SLA Time Remaining</h3>
+<div class="font-headline font-extrabold text-4xl text-error mb-1 tracking-tighter">
+                                01:24:09
+                            </div>
+<p class="text-xs text-on-surface-variant mb-4">Breach expected at 18:00 PST</p>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full w-[85%] rounded-full"></div>
+</div>
+</div>
+<!-- Action Log Mini -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-[0px_12px_32px_rgba(15,23,42,0.06)]">
+<h3 class="font-headline font-semibold text-sm mb-4 text-on-surface border-b border-outline-variant/15 pb-2">Internal Notes</h3>
+<div class="space-y-4 mb-4">
+<div class="flex gap-3">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex-shrink-0 flex items-center justify-center text-[10px] font-bold text-on-surface-variant">MR</div>
+<div>
+<p class="text-xs text-on-surface bg-surface-container-low p-2 rounded-md rounded-tl-none leading-relaxed">Arrived at downtown node. Looks like a hardware failure on main switch.</p>
+<span class="text-[10px] text-outline block mt-1">Mike R. • 5 mins ago</span>
+</div>
+</div>
+</div>
+<div class="relative">
+<input class="w-full bg-surface border-none text-xs rounded-md py-2.5 pl-3 pr-8 focus:ring-1 focus:ring-primary/30 outline-none text-on-surface placeholder:text-outline-variant" placeholder="Add internal note..." type="text"/>
+<button class="absolute right-2 top-2 text-primary hover:text-primary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-[16px] font-bold" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SLA Monitoring - ComplainTracker AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary": "#7e3000",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "primary": "#3525cd",
+                        "secondary-fixed": "#71f8e4",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "on-surface": "#0b1c30",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#0f0069",
+                        "outline": "#777587",
+                        "background": "#f8f9ff",
+                        "on-surface-variant": "#464555",
+                        "tertiary-container": "#a44100",
+                        "surface-container": "#e5eeff",
+                        "surface-container-low": "#eff4ff",
+                        "secondary": "#006b5f",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary-container": "#006f64",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "inverse-surface": "#213145",
+                        "surface-tint": "#4d44e3",
+                        "outline-variant": "#c7c4d8",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-background": "#0b1c30",
+                        "primary-container": "#4f46e5",
+                        "on-primary-container": "#dad7ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-secondary-fixed-variant": "#005048",
+                        "on-tertiary-fixed": "#351000",
+                        "secondary-container": "#6df5e1",
+                        "on-secondary-fixed": "#00201c",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#d3e4fe",
+                        "inverse-primary": "#c3c0ff",
+                        "surface": "#f8f9ff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex">
+<!-- SideNavBar Component -->
+<nav class="h-screen w-64 fixed left-0 top-0 flex flex-col p-4 gap-2 bg-[#eff4ff] dark:bg-slate-900 hidden md:flex z-50">
+<div class="mb-8 px-4 mt-4">
+<h1 class="font-headline text-lg font-black tracking-tighter text-[#3525cd] dark:text-[#4F46E5]">ComplainTracker</h1>
+<p class="font-body text-xs text-on-surface-variant opacity-80">AI Editorial Intelligence</p>
+</div>
+<button class="mb-6 w-full flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary font-headline font-semibold py-3 px-4 rounded-xl hover:opacity-90 transition-opacity shadow-[0px_12px_32px_rgba(15,23,42,0.06)]">
+<span class="material-symbols-outlined text-lg">add_box</span>
+<span>Submit Complaint</span>
+</button>
+<div class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+                All Complaints
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined">add_box</span>
+                Submit Complaint
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined">insights</span>
+                Analytics
+            </a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 bg-[#ffffff] dark:bg-slate-800 text-[#3525cd] dark:text-[#4F46E5] rounded-lg shadow-sm font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined fill">timer</span>
+                SLA Monitoring
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined">notifications</span>
+                Notifications
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined">assessment</span>
+                Reports
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+<div class="mt-auto flex flex-col gap-1 border-t border-outline-variant/15 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined">help</span>
+                Help Center
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen relative">
+<!-- TopNavBar Component (Mobile) -->
+<header class="md:hidden w-full h-16 sticky top-0 z-40 bg-[#f8f9ff] dark:bg-slate-950 flex justify-between items-center px-6">
+<div class="flex items-center gap-3">
+<span class="font-['Manrope'] text-xl font-bold text-[#3525cd] dark:text-[#4F46E5]">ComplainTracker AI</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#3525cd] dark:text-[#4F46E5] hover:bg-[#eff4ff] dark:hover:bg-slate-800 transition-colors rounded-full p-2 active:scale-95 duration-150"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-[#3525cd] dark:text-[#4F46E5] hover:bg-[#eff4ff] dark:hover:bg-slate-800 transition-colors rounded-full p-2 active:scale-95 duration-150"><span class="material-symbols-outlined">settings</span></button>
+</div>
+</header>
+<!-- TopNavBar Extension (Web Header for Canvas) -->
+<div class="hidden md:flex w-full h-20 items-center justify-between px-10 bg-surface-dim/30 backdrop-blur-md sticky top-0 z-30">
+<div class="flex items-center bg-surface-container rounded-full px-4 py-2 w-96 max-w-md focus-within:bg-surface-container-lowest focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<span class="material-symbols-outlined text-outline mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-sm font-body text-on-surface placeholder:text-outline p-0" placeholder="Search Complaint ID or Team..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors text-on-surface-variant"><span class="material-symbols-outlined">notifications</span></button>
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline font-bold text-sm">
+                    JD
+                </div>
+</div>
+</div>
+<!-- Page Content -->
+<div class="p-6 md:p-10 flex-1 max-w-7xl w-full mx-auto">
+<!-- Header Section -->
+<div class="mb-10">
+<h1 class="font-headline text-4xl md:text-[3.5rem] leading-tight font-extrabold text-on-surface mb-2 tracking-tight">SLA Monitoring</h1>
+<p class="font-body text-lg text-on-surface-variant max-w-2xl">Real-time overview of complaint resolution times against Service Level Agreements.</p>
+</div>
+<!-- Bento Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<!-- Stat Card 1: AI Insight -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0px_12px_32px_rgba(15,23,42,0.06)] border-l-4 border-secondary relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-secondary">memory</span>
+</div>
+<p class="font-label text-sm uppercase tracking-widest text-on-surface-variant mb-2 font-semibold">AI Predicted Breaches</p>
+<div class="flex items-end gap-3">
+<span class="font-headline text-5xl font-extrabold text-on-surface tracking-tighter">14</span>
+<span class="font-body text-sm text-secondary font-medium mb-1 flex items-center"><span class="material-symbols-outlined text-sm mr-1">trending_up</span> +2 since yesterday</span>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0px_12px_32px_rgba(15,23,42,0.06)]">
+<p class="font-label text-sm uppercase tracking-widest text-on-surface-variant mb-2 font-semibold">Avg Resolution Time</p>
+<div class="flex items-end gap-3">
+<span class="font-headline text-5xl font-extrabold text-on-surface tracking-tighter">4.2</span>
+<span class="font-body text-sm text-on-surface-variant mb-1">Hours</span>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-error-container rounded-xl p-6 shadow-[0px_12px_32px_rgba(15,23,42,0.06)]">
+<p class="font-label text-sm uppercase tracking-widest text-on-error-container mb-2 font-semibold opacity-80">Currently Violated</p>
+<div class="flex items-end gap-3">
+<span class="font-headline text-5xl font-extrabold text-on-error-container tracking-tighter">8</span>
+<span class="font-body text-sm text-on-error-container font-medium mb-1 flex items-center"><span class="material-symbols-outlined text-sm mr-1">warning</span> Action Required</span>
+</div>
+</div>
+</div>
+<!-- Main Table Section -->
+<div class="bg-surface-container-low rounded-2xl p-2 md:p-4">
+<!-- Filters Bar -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center p-4 gap-4 bg-background rounded-xl mb-4 shadow-sm">
+<div class="flex flex-wrap gap-2">
+<button class="bg-surface-container-lowest border border-outline-variant/30 text-on-surface font-label text-sm px-4 py-2 rounded-full hover:bg-surface-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                            All Teams
+                        </button>
+<button class="bg-surface-container-lowest border border-outline-variant/30 text-on-surface font-label text-sm px-4 py-2 rounded-full hover:bg-surface-container transition-colors flex items-center gap-2">
+                            Status: Any
+                        </button>
+<button class="bg-surface-container-lowest border border-outline-variant/30 text-on-surface font-label text-sm px-4 py-2 rounded-full hover:bg-surface-container transition-colors flex items-center gap-2">
+                            Severity: High
+                        </button>
+</div>
+<div class="flex gap-2 w-full md:w-auto">
+<button class="flex-1 md:flex-none bg-surface-container text-on-surface font-label text-sm px-4 py-2 rounded-lg hover:bg-surface-container-high transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span>
+                            Export
+                        </button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_12px_32px_rgba(15,23,42,0.06)]">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-dim/20">
+<th class="py-4 px-6 font-headline text-sm font-bold text-on-surface-variant uppercase tracking-wider">Complaint ID</th>
+<th class="py-4 px-6 font-headline text-sm font-bold text-on-surface-variant uppercase tracking-wider">Time Elapsed</th>
+<th class="py-4 px-6 font-headline text-sm font-bold text-on-surface-variant uppercase tracking-wider">SLA Limit</th>
+<th class="py-4 px-6 font-headline text-sm font-bold text-on-surface-variant uppercase tracking-wider">Assigned Team</th>
+<th class="py-4 px-6 font-headline text-sm font-bold text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="py-4 px-6 font-headline text-sm font-bold text-on-surface-variant uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="font-body text-sm divide-y divide-transparent">
+<!-- Row 1: Violated -->
+<tr class="bg-error-container/20 hover:bg-error-container/40 transition-colors group mb-2 rounded-lg block table-row">
+<td class="py-4 px-6 font-headline font-bold text-on-surface">#C-8924</td>
+<td class="py-4 px-6 text-on-surface font-medium">25h 10m</td>
+<td class="py-4 px-6 text-on-surface-variant">24h</td>
+<td class="py-4 px-6 text-on-surface">Customer Support</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-error text-on-error">
+<span class="material-symbols-outlined text-[14px] mr-1">error</span> Violated
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-primary hover:text-primary-container font-semibold">Review</button>
+</td>
+</tr>
+<!-- Row 2: OK -->
+<tr class="hover:bg-surface-container-high transition-colors group mb-2 rounded-lg block table-row">
+<td class="py-4 px-6 font-headline font-bold text-on-surface">#C-8925</td>
+<td class="py-4 px-6 text-on-surface font-medium">4h 30m</td>
+<td class="py-4 px-6 text-on-surface-variant">24h</td>
+<td class="py-4 px-6 text-on-surface">Technical Ops</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined text-[14px] mr-1">check_circle</span> OK
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-primary hover:text-primary-container font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Review</button>
+</td>
+</tr>
+<!-- Row 3: Violated -->
+<tr class="bg-error-container/20 hover:bg-error-container/40 transition-colors group mb-2 rounded-lg block table-row">
+<td class="py-4 px-6 font-headline font-bold text-on-surface">#C-8910</td>
+<td class="py-4 px-6 text-on-surface font-medium">48h 05m</td>
+<td class="py-4 px-6 text-on-surface-variant">48h</td>
+<td class="py-4 px-6 text-on-surface">Billing Dept</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-error text-on-error">
+<span class="material-symbols-outlined text-[14px] mr-1">error</span> Violated
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-primary hover:text-primary-container font-semibold">Review</button>
+</td>
+</tr>
+<!-- Row 4: Warning (Close to limit) -->
+<tr class="hover:bg-surface-container-high transition-colors group mb-2 rounded-lg block table-row">
+<td class="py-4 px-6 font-headline font-bold text-on-surface">#C-8930</td>
+<td class="py-4 px-6 text-on-surface font-medium">23h 45m</td>
+<td class="py-4 px-6 text-on-surface-variant">24h</td>
+<td class="py-4 px-6 text-on-surface">Customer Support</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-tertiary-container text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[14px] mr-1">warning</span> Near Breach
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-primary hover:text-primary-container font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Review</button>
+</td>
+</tr>
+<!-- Row 5: OK -->
+<tr class="hover:bg-surface-container-high transition-colors group mb-2 rounded-lg block table-row">
+<td class="py-4 px-6 font-headline font-bold text-on-surface">#C-8933</td>
+<td class="py-4 px-6 text-on-surface font-medium">1h 15m</td>
+<td class="py-4 px-6 text-on-surface-variant">12h</td>
+<td class="py-4 px-6 text-on-surface">VIP Support</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined text-[14px] mr-1">check_circle</span> OK
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-primary hover:text-primary-container font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Review</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between p-4 border-t border-outline-variant/15 bg-background">
+<span class="font-body text-sm text-on-surface-variant">Showing 1 to 5 of 42 entries</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 rounded-md flex items-center justify-center hover:bg-surface-container text-on-surface-variant disabled:opacity-50"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="w-8 h-8 rounded-md flex items-center justify-center bg-primary text-on-primary font-label text-sm font-bold">1</button>
+<button class="w-8 h-8 rounded-md flex items-center justify-center hover:bg-surface-container text-on-surface font-label text-sm">2</button>
+<button class="w-8 h-8 rounded-md flex items-center justify-center hover:bg-surface-container text-on-surface font-label text-sm">3</button>
+<button class="w-8 h-8 rounded-md flex items-center justify-center hover:bg-surface-container text-on-surface-variant"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

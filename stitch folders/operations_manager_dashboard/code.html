@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ComplainTracker AI - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#7e3000",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#cbdbf5",
+                    "on-error-container": "#93000a",
+                    "primary": "#3525cd",
+                    "secondary-fixed": "#71f8e4",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "on-surface": "#0b1c30",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-primary-fixed": "#0f0069",
+                    "outline": "#777587",
+                    "background": "#f8f9ff",
+                    "on-surface-variant": "#464555",
+                    "tertiary-container": "#a44100",
+                    "surface-container": "#e5eeff",
+                    "surface-container-low": "#eff4ff",
+                    "secondary": "#006b5f",
+                    "primary-fixed": "#e2dfff",
+                    "on-secondary-container": "#006f64",
+                    "surface-bright": "#f8f9ff",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "inverse-surface": "#213145",
+                    "surface-tint": "#4d44e3",
+                    "outline-variant": "#c7c4d8",
+                    "surface-container-high": "#dce9ff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#ffdbcc",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#d3e4fe",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "on-background": "#0b1c30",
+                    "primary-container": "#4f46e5",
+                    "on-primary-container": "#dad7ff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "tertiary-fixed-dim": "#ffb695",
+                    "on-tertiary-container": "#ffd2be",
+                    "on-secondary-fixed-variant": "#005048",
+                    "on-tertiary-fixed": "#351000",
+                    "secondary-container": "#6df5e1",
+                    "on-secondary-fixed": "#00201c",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#d3e4fe",
+                    "inverse-primary": "#c3c0ff",
+                    "surface": "#f8f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {},
+            "fontFamily": {
+                    "headline": [
+                            "Manrope"
+                    ],
+                    "body": [
+                            "Inter"
+                    ],
+                    "label": [
+                            "Inter"
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen flex antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (from JSON) -->
+<aside class="bg-[#eff4ff] dark:bg-slate-900 h-screen w-64 fixed left-0 top-0 none - tonal shift background flat no shadows flex flex-col h-full p-4 gap-2 z-50">
+<div class="mb-8 px-4 mt-4">
+<h1 class="text-lg font-black tracking-tighter text-[#3525cd] dark:text-[#4F46E5] font-headline">ComplainTracker</h1>
+<p class="text-xs text-on-surface-variant font-medium mt-1">AI Editorial Intelligence</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 bg-[#ffffff] dark:bg-slate-800 text-[#3525cd] dark:text-[#4F46E5] rounded-lg shadow-sm font-['Manrope'] font-semibold text-[0.875rem] active:translate-x-1 duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem] active:translate-x-1 duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span>All Complaints</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem] active:translate-x-1 duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="add_box">add_box</span>
+<span>Submit Complaint</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem] active:translate-x-1 duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem] active:translate-x-1 duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span>SLA Monitoring</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem] active:translate-x-1 duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span>Notifications</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem] active:translate-x-1 duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem] active:translate-x-1 duration-200 group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto space-y-2">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-semibold py-3 px-4 rounded-md shadow-[0px_12px_32px_rgba(15,23,42,0.06)] hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add_box">add_box</span>
+                Submit Complaint
+            </button>
+<div class="pt-4 border-t border-outline-variant/15">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem] active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-[#3525cd] dark:hover:text-[#4F46E5] hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem] active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar (from JSON) -->
+<header class="bg-[#f8f9ff] dark:bg-slate-950 w-full h-16 sticky top-0 z-40 bg-[#eff4ff] dark:bg-slate-900 flat no shadows flex justify-between items-center px-6 w-full">
+<div class="flex items-center w-1/3">
+<!-- Search Bar Placeholder to match "search_bar": "on_left" -->
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full bg-surface-container border-none rounded-md py-2 pl-10 pr-4 text-sm text-on-surface focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 transition-all outline-none font-body placeholder:text-on-surface-variant/70" placeholder="Search complaints, users, or IDs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 dark:text-slate-400 hover:bg-[#eff4ff] dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 p-2 rounded-full relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-slate-500 dark:text-slate-400 hover:bg-[#eff4ff] dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="text-slate-500 dark:text-slate-400 hover:bg-[#eff4ff] dark:hover:bg-slate-800 transition-colors active:scale-95 duration-150 p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 cursor-pointer border border-outline-variant/15">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="close-up portrait of a professional man with short dark hair smiling slightly, wearing a blue shirt against a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGj4Hui5TJYmid8DihmRwVxNvUqRiNeWugEnJY-dd_u_zyPt2V4N-ll4qT1AOZE26FCVUHvV8zm8ZijCmYCqO8JKhr0m0AxFvxDx6FL-Ay_QwW_e0R1mxHp40YvVlOgZI8rlaHPIa5PKBo7ABGq4724yrP0sI2ce9bYMa2fnsMNvDu-motg7csbvfg0FODSP27QVCktPENaq-q2C8qcclwm1HY7uEcOGy3T9vFaHztLeGt8x9dxTmEg4kqjAHbDkvmFsWNXrtvKOY"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="flex-1 p-8 overflow-y-auto bg-background">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-3xl font-headline font-bold text-on-surface tracking-tight">Operations Overview</h2>
+<p class="text-sm font-body text-on-surface-variant mt-2">Real-time intelligence on customer friction points.</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-sm font-body text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+                        AI Engine Active
+                    </span>
+<button class="bg-surface-container-low text-primary font-semibold py-2 px-4 rounded-md text-sm hover:bg-surface-variant transition-colors">
+                        Generate Report
+                    </button>
+</div>
+</div>
+<div class="flex gap-8">
+<!-- Main Dashboard Content -->
+<div class="flex-1 flex flex-col gap-8">
+<!-- KPI Cards (Bento style) -->
+<div class="grid grid-cols-4 gap-6">
+<!-- Total Complaints -->
+<div class="bg-surface-container-lowest p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-surface-container-low rounded-full opacity-50 group-hover:scale-110 transition-transform duration-500"></div>
+<p class="text-sm font-label text-on-surface-variant uppercase tracking-wider mb-2">Total Complaints</p>
+<h3 class="text-4xl font-headline font-bold text-on-surface mb-2">1,248</h3>
+<div class="flex items-center gap-1 text-sm text-secondary">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_down">trending_down</span>
+<span class="font-medium">12% vs last week</span>
+</div>
+</div>
+<!-- SLA Violations -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-4 border-error relative shadow-[0px_12px_32px_rgba(15,23,42,0.02)]">
+<p class="text-sm font-label text-on-surface-variant uppercase tracking-wider mb-2 flex items-center gap-2">
+                                SLA Violations
+                                <span class="material-symbols-outlined text-error text-[16px]" data-icon="warning">warning</span>
+</p>
+<h3 class="text-4xl font-headline font-bold text-on-surface mb-2">34</h3>
+<div class="flex items-center gap-1 text-sm text-error">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_up">trending_up</span>
+<span class="font-medium">5% vs last week</span>
+</div>
+</div>
+<!-- Avg Resolution Time -->
+<div class="bg-surface-container-lowest p-6 rounded-xl relative">
+<p class="text-sm font-label text-on-surface-variant uppercase tracking-wider mb-2">Avg Resolution</p>
+<h3 class="text-4xl font-headline font-bold text-on-surface mb-2">4.2<span class="text-xl text-on-surface-variant ml-1 font-normal">hrs</span></h3>
+<div class="flex items-center gap-1 text-sm text-secondary">
+<span class="material-symbols-outlined text-[16px]" data-icon="trending_down">trending_down</span>
+<span class="font-medium">Faster by 30m</span>
+</div>
+</div>
+<!-- High Priority Pending -->
+<div class="bg-gradient-to-br from-primary-container to-primary text-on-primary p-6 rounded-xl shadow-[0px_12px_32px_rgba(79,70,229,0.2)]">
+<p class="text-sm font-label text-on-primary-container uppercase tracking-wider mb-2">High Priority Pending</p>
+<h3 class="text-4xl font-headline font-bold mb-2">89</h3>
+<div class="flex items-center gap-2 text-sm text-on-primary-container mt-4">
+<span class="material-symbols-outlined text-[16px]" data-icon="smart_toy">smart_toy</span>
+<span>AI suggests allocating 3 agents</span>
+</div>
+</div>
+</div>
+<!-- Charts Area -->
+<div class="grid grid-cols-2 gap-6">
+<!-- Category Distribution -->
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline font-bold text-lg text-on-surface">Category Breakdown</h4>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+<!-- Mock Pie Chart Area -->
+<div class="flex-1 flex items-center justify-center relative min-h-[200px]">
+<div class="w-48 h-48 rounded-full border-[16px] border-surface-container-low relative">
+<div class="absolute inset-0 rounded-full border-[16px] border-primary" style="clip-path: polygon(50% 50%, 100% 0, 100% 100%, 0 100%, 0 0, 50% 0);"></div>
+<div class="absolute inset-0 rounded-full border-[16px] border-secondary" style="clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 30%);"></div>
+</div>
+<div class="absolute flex flex-col items-center">
+<span class="text-2xl font-headline font-bold text-on-surface">65%</span>
+<span class="text-xs text-on-surface-variant font-label">Billing</span>
+</div>
+</div>
+<div class="flex justify-center gap-4 mt-6">
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary"></span><span class="text-sm font-label">Billing</span></div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-secondary"></span><span class="text-sm font-label">Service</span></div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-surface-container-low"></span><span class="text-sm font-label">Other</span></div>
+</div>
+</div>
+<!-- SLA Trend -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-4 border-secondary relative overflow-hidden">
+<!-- AI Glassmorphism badge -->
+<div class="absolute top-6 right-6 bg-secondary/10 backdrop-blur-md px-3 py-1 rounded-full border border-secondary/20 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-secondary" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-xs font-semibold text-secondary">AI Prediction Active</span>
+</div>
+<h4 class="font-headline font-bold text-lg text-on-surface mb-6">SLA Performance Trend</h4>
+<!-- Mock Line Chart Area -->
+<div class="flex-1 flex items-end justify-between h-40 gap-2 mt-auto border-b border-outline-variant/15 pb-2 px-2">
+<div class="w-full bg-primary/20 rounded-t-sm h-[40%] hover:bg-primary/40 transition-colors relative group"><div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded hidden group-hover:block">Mon</div></div>
+<div class="w-full bg-primary/30 rounded-t-sm h-[60%] hover:bg-primary/50 transition-colors relative group"><div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded hidden group-hover:block">Tue</div></div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[30%] hover:bg-primary/40 transition-colors relative group"><div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded hidden group-hover:block">Wed</div></div>
+<div class="w-full bg-primary/80 rounded-t-sm h-[90%] hover:bg-primary transition-colors relative group"><div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded hidden group-hover:block">Thu</div></div>
+<div class="w-full bg-primary/50 rounded-t-sm h-[70%] hover:bg-primary/70 transition-colors relative group"><div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded hidden group-hover:block">Fri</div></div>
+<div class="w-full bg-secondary/30 rounded-t-sm h-[50%] border-t-2 border-secondary border-dashed"></div>
+<div class="w-full bg-secondary/30 rounded-t-sm h-[45%] border-t-2 border-secondary border-dashed"></div>
+</div>
+<p class="text-xs text-on-surface-variant mt-4 font-body leading-relaxed">
+                                AI detects a potential spike in violations approaching Thursday based on current resolution velocities.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Live Feed Sidebar Panel -->
+<div class="w-96 bg-surface-container-low rounded-xl p-6 flex flex-col h-[calc(100vh-8rem)] sticky top-24">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline font-bold text-xl text-on-surface">Live Intelligence</h3>
+<span class="flex h-3 w-3 relative">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-error"></span>
+</span>
+</div>
+<div class="flex-1 overflow-y-auto pr-2 space-y-4">
+<!-- Priority Item 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant/15 hover:shadow-[0px_12px_32px_rgba(15,23,42,0.06)] transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-error-container text-on-error-container text-xs font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wide">Critical Risk</span>
+<span class="text-xs text-on-surface-variant">2m ago</span>
+</div>
+<h4 class="font-headline font-semibold text-sm text-on-surface mb-1">VIP Account Payment Failure</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2 mb-3">Enterprise client ACME Corp attempting to process renewal, encountering gateway timeout errors repeatedly.</p>
+<div class="flex items-center gap-2">
+<img alt="Agent" class="w-6 h-6 rounded-full object-cover" data-alt="portrait of a professional woman wearing glasses and a blazer looking at the camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzVAulUc7ZL7JTovIGdxHGLB9PZgBFeVmjvickjdvWDaTbuGhEbzuprNET_dNiSQGVRdKcVwC0SPWZY4kGw-I7xg0RH3Nh62KFBnEw4J5YQpdgi_wzoU04sqJckJvTfXQIO1KCEANV9Taz8eW_AAOBcTAV240gf-MFw8sjvgjQfyX7Cvx3JjvRH3F8buyY8LiXbAnKUNqhA2NjmRdaRm6znBJ2jzGNeUqoQyu2goCmFGkPXGa1F_KW_lvUmnsjhTIeESD5Myi1s74"/>
+<span class="text-xs font-medium text-on-surface">Assigned: Sarah J.</span>
+</div>
+</div>
+<!-- Regular Item -->
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-outline-variant/15 hover:shadow-[0px_12px_32px_rgba(15,23,42,0.06)] transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-tertiary-container text-on-tertiary-fixed-variant text-xs font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wide">Medium</span>
+<span class="text-xs text-on-surface-variant">15m ago</span>
+</div>
+<h4 class="font-headline font-semibold text-sm text-on-surface mb-1">Login credentials not working</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2 mb-3">User reports password reset loop on mobile app version 3.4.2.</p>
+<div class="flex gap-2">
+<span class="text-xs text-primary font-medium hover:underline">View Details</span>
+</div>
+</div>
+<!-- Insight Item -->
+<div class="bg-surface-container-lowest p-4 rounded-lg border-l-2 border-secondary relative">
+<div class="absolute -left-[1px] top-4 w-[2px] h-8 bg-secondary shadow-[0_0_8px_#006b5f]"></div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="tips_and_updates">tips_and_updates</span>
+<span class="text-xs font-bold text-secondary uppercase tracking-wider">AI Insight</span>
+</div>
+<p class="text-xs text-on-surface-variant font-medium">Anomaly detected: 400% increase in 'login' related complaints in the EU region over the last hour.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

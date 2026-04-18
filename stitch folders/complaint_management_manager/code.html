@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ComplainTracker - All Complaints</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#7e3000",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#cbdbf5",
+                    "on-error-container": "#93000a",
+                    "primary": "#3525cd",
+                    "secondary-fixed": "#71f8e4",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#4fdbc8",
+                    "on-surface": "#0b1c30",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-primary-fixed": "#0f0069",
+                    "outline": "#777587",
+                    "background": "#f8f9ff",
+                    "on-surface-variant": "#464555",
+                    "tertiary-container": "#a44100",
+                    "surface-container": "#e5eeff",
+                    "surface-container-low": "#eff4ff",
+                    "secondary": "#006b5f",
+                    "primary-fixed": "#e2dfff",
+                    "on-secondary-container": "#006f64",
+                    "surface-bright": "#f8f9ff",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "inverse-surface": "#213145",
+                    "surface-tint": "#4d44e3",
+                    "outline-variant": "#c7c4d8",
+                    "surface-container-high": "#dce9ff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#ffdbcc",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#d3e4fe",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "on-background": "#0b1c30",
+                    "primary-container": "#4f46e5",
+                    "on-primary-container": "#dad7ff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "tertiary-fixed-dim": "#ffb695",
+                    "on-tertiary-container": "#ffd2be",
+                    "on-secondary-fixed-variant": "#005048",
+                    "on-tertiary-fixed": "#351000",
+                    "secondary-container": "#6df5e1",
+                    "on-secondary-fixed": "#00201c",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#d3e4fe",
+                    "inverse-primary": "#c3c0ff",
+                    "surface": "#f8f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Inter", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-slate-900 flex flex-col p-4 gap-2 z-50">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-black tracking-tighter text-primary dark:text-[#4F46E5] font-headline">ComplainTracker</h1>
+<p class="text-xs text-on-surface-variant font-medium mt-1">AI Editorial Intelligence</p>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-lg py-3 px-4 font-semibold text-sm mb-6 shadow-[0_4px_12px_rgba(53,37,205,0.2)] hover:shadow-[0_6px_16px_rgba(53,37,205,0.3)] transition-all">
+            Submit Complaint
+        </button>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-[#4F46E5] hover:bg-surface-container-lowest/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 bg-surface-container-lowest dark:bg-slate-800 text-primary dark:text-[#4F46E5] rounded-lg shadow-sm font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined text-xl icon-fill">list_alt</span>
+                All Complaints
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-[#4F46E5] hover:bg-surface-container-lowest/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined text-xl">add_box</span>
+                Submit Complaint
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-[#4F46E5] hover:bg-surface-container-lowest/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined text-xl">insights</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-[#4F46E5] hover:bg-surface-container-lowest/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined text-xl">timer</span>
+                SLA Monitoring
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-[#4F46E5] hover:bg-surface-container-lowest/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined text-xl">notifications</span>
+                Notifications
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-[#4F46E5] hover:bg-surface-container-lowest/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined text-xl">assessment</span>
+                Reports
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-[#4F46E5] hover:bg-surface-container-lowest/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-auto space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-[#4F46E5] hover:bg-surface-container-lowest/50 dark:hover:bg-slate-800/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined text-xl">help</span>
+                Help Center
+            </a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-600 dark:text-slate-400 hover:text-error hover:bg-surface-container-lowest/50 transition-all rounded-lg font-['Manrope'] font-semibold text-[0.875rem]" href="#">
+<span class="material-symbols-outlined text-xl">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="w-full h-16 sticky top-0 z-40 bg-background dark:bg-slate-950 flex justify-between items-center px-6">
+<div class="flex items-center flex-1">
+<div class="relative w-96 hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container border-none rounded-lg pl-10 pr-4 py-2 text-sm font-body text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:bg-surface-container-lowest transition-colors shadow-none" placeholder="Search complaints, IDs, or keywords..." type="text"/>
+<div class="absolute inset-0 rounded-lg border border-primary/20 opacity-0 pointer-events-none transition-opacity focus-within:opacity-100"></div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-surface-container-low transition-colors rounded-full flex items-center justify-center relative">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-surface-container-low transition-colors rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">help</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-surface-container-low transition-colors rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">settings</span>
+</button>
+<div class="ml-4 h-8 w-8 rounded-full bg-primary-container overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="professional headshot of a woman smiling with clean modern lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsR8w2ZSihq7-5Je72jY17NZGK7XaR6N3YA9VhIpHLibSfjAfvNF6_Hoc2ywSnxhvoCVhpeMv5eLU09LejOtrN-gSrgOPoOOfkLpo4E50WTsBIaDgXuexS7Pn_ErLRDCv2nZp37EhGAjo8S66Qqls0vGNTNHcNwqzewjjzGIITAU9qwKYjaUZYHI-eAAShleVO1PSXEzdssXuNiWD1Tgd6khED0CTmOSaZmcEOLWDZdwFojY8A4GWdt4_nUSIE3i6_3FqVPHJwj-E"/>
+</div>
+</div>
+</header>
+<div class="p-8 flex-1 flex flex-col">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-3xl font-headline font-bold text-on-surface tracking-tight">All Complaints</h2>
+<p class="text-on-surface-variant font-body text-sm mt-2">Manage and route incoming issues with AI intelligence.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container-lowest text-primary font-body text-sm font-medium rounded-lg hover:bg-primary-fixed/20 transition-colors flex items-center gap-2 shadow-[0_4px_12px_rgba(15,23,42,0.03)] border border-outline-variant/15">
+<span class="material-symbols-outlined text-sm">download</span>
+                        Export
+                    </button>
+</div>
+</div>
+<!-- Filters Bar -->
+<div class="bg-surface-container-lowest rounded-xl p-4 mb-8 shadow-[0_8px_24px_rgba(15,23,42,0.04)] flex flex-wrap gap-4 items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">filter_list</span>
+<span class="text-sm font-label text-on-surface-variant uppercase tracking-wider font-semibold">Filters</span>
+</div>
+<div class="h-6 w-px bg-outline-variant/30 mx-2"></div>
+<div class="flex gap-3">
+<select class="bg-surface-container border-none text-sm font-body text-on-surface py-2 pl-4 pr-8 rounded-lg focus:ring-0 focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_rgba(53,37,205,0.2)] transition-all appearance-none cursor-pointer">
+<option value="">All Categories</option>
+<option value="billing">Billing &amp; Payments</option>
+<option value="technical">Technical Issue</option>
+<option value="service">Service Quality</option>
+</select>
+<select class="bg-surface-container border-none text-sm font-body text-on-surface py-2 pl-4 pr-8 rounded-lg focus:ring-0 focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_rgba(53,37,205,0.2)] transition-all appearance-none cursor-pointer">
+<option value="">All Priorities</option>
+<option value="high">High Priority</option>
+<option value="medium">Medium Priority</option>
+<option value="low">Low Priority</option>
+</select>
+<select class="bg-surface-container border-none text-sm font-body text-on-surface py-2 pl-4 pr-8 rounded-lg focus:ring-0 focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_rgba(53,37,205,0.2)] transition-all appearance-none cursor-pointer">
+<option value="">All Statuses</option>
+<option value="open">Open</option>
+<option value="in-progress">In Progress</option>
+<option value="escalated">Escalated</option>
+<option value="resolved">Resolved</option>
+</select>
+</div>
+<div class="ml-auto">
+<button class="text-sm font-body text-primary hover:text-primary-container transition-colors">Clear All</button>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_12px_32px_rgba(15,23,42,0.06)] flex-1 overflow-hidden flex flex-col">
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="py-4 px-6 text-xs font-label text-on-surface-variant uppercase tracking-widest font-semibold border-b border-outline-variant/15">ID</th>
+<th class="py-4 px-6 text-xs font-label text-on-surface-variant uppercase tracking-widest font-semibold border-b border-outline-variant/15">Customer &amp; Issue</th>
+<th class="py-4 px-6 text-xs font-label text-on-surface-variant uppercase tracking-widest font-semibold border-b border-outline-variant/15">Category</th>
+<th class="py-4 px-6 text-xs font-label text-on-surface-variant uppercase tracking-widest font-semibold border-b border-outline-variant/15">Priority</th>
+<th class="py-4 px-6 text-xs font-label text-on-surface-variant uppercase tracking-widest font-semibold border-b border-outline-variant/15">Status</th>
+<th class="py-4 px-6 text-xs font-label text-on-surface-variant uppercase tracking-widest font-semibold border-b border-outline-variant/15 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body text-sm divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-4 px-6 font-headline font-bold text-primary">#CMP-8942</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-headline font-bold text-xs">
+                                            JD
+                                        </div>
+<div>
+<p class="font-semibold text-on-surface">John Doe</p>
+<p class="text-on-surface-variant text-xs truncate max-w-[200px]">System outage during transaction</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Technical Issue</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                        High
+                                    </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-tertiary-container text-on-tertiary-container text-xs font-semibold border border-tertiary/20">
+                                        Escalated
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-primary hover:bg-primary-fixed rounded-md transition-colors" title="Reassign">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container rounded-md transition-colors" title="Escalate Further">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-4 px-6 font-headline font-bold text-primary">#CMP-8941</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-surface-variant flex items-center justify-center text-on-surface font-headline font-bold text-xs">
+                                            SW
+                                        </div>
+<div>
+<p class="font-semibold text-on-surface">Sarah Williams</p>
+<p class="text-on-surface-variant text-xs truncate max-w-[200px]">Double charge on monthly invoice</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Billing &amp; Payments</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container text-on-tertiary-fixed-variant text-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                                        Medium
+                                    </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface text-xs font-semibold border border-outline-variant/30">
+                                        Open
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-primary hover:bg-primary-fixed rounded-md transition-colors" title="Reassign">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container rounded-md transition-colors" title="Escalate">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-4 px-6 font-headline font-bold text-primary">#CMP-8938</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-headline font-bold text-xs">
+                                            MR
+                                        </div>
+<div>
+<p class="font-semibold text-on-surface">Michael Ross</p>
+<p class="text-on-surface-variant text-xs truncate max-w-[200px]">Rude behavior from support agent</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Service Quality</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-xs font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                        High
+                                    </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold border border-secondary/20">
+                                        In Progress
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-primary hover:bg-primary-fixed rounded-md transition-colors" title="Reassign">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container rounded-md transition-colors" title="Escalate">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-outline-variant/15 flex items-center justify-between bg-surface-container-lowest mt-auto">
+<p class="text-sm text-on-surface-variant font-body">Showing 1 to 3 of 124 results</p>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 border border-outline-variant/30 rounded-md text-sm font-medium text-on-surface-variant disabled:opacity-50" disabled="">Previous</button>
+<button class="px-3 py-1.5 bg-primary text-on-primary rounded-md text-sm font-medium">1</button>
+<button class="px-3 py-1.5 border border-outline-variant/30 rounded-md text-sm font-medium text-on-surface hover:bg-surface-container-low">2</button>
+<button class="px-3 py-1.5 border border-outline-variant/30 rounded-md text-sm font-medium text-on-surface hover:bg-surface-container-low">3</button>
+<button class="px-3 py-1.5 border border-outline-variant/30 rounded-md text-sm font-medium text-on-surface hover:bg-surface-container-low">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
