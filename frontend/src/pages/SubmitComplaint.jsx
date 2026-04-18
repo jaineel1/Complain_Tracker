@@ -10,10 +10,64 @@ const SubmitComplaint = () => {
   const [text, setText] = useState('');
   const [source, setSource] = useState('web');
   const [mobileNumber, setMobileNumber] = useState('');
-  const [imageUrl, setImageUrl] = useState('');
+  const [imageUrl, setImageUrl] = useState([]);
+  const [imagePreview, setImagePreview] = useState([]);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [isDragging, setIsDragging] = useState(false);
+
+  const handleFileChange = (e) => {
+    const files = Array.from(e.target.files);
+    if (imageUrl.length + files.length > 3) {
+      setError("Maximum 3 images allowed. Please remove some or select fewer files.");
+      return;
+    }
+    setError("");
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImageUrl(prev => [...prev, reader.result]);
+        setImagePreview(prev => [...prev, reader.result]);
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = () => {
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const files = Array.from(e.dataTransfer.files);
+    if (imageUrl.length + files.length > 3) {
+      setError("Maximum 3 images allowed.");
+      return;
+    }
+    setError("");
+    files.forEach(file => {
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          setImageUrl(prev => [...prev, reader.result]);
+          setImagePreview(prev => [...prev, reader.result]);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  };
+
+  const removeImage = (index) => {
+    setImageUrl(prev => prev.filter((_, i) => i !== index));
+    setImagePreview(prev => prev.filter((_, i) => i !== index));
+  };
 
   const handleAnalyze = async (e) => {
     e.preventDefault();
@@ -22,11 +76,17 @@ const SubmitComplaint = () => {
     setError('');
     setResult(null);
     try {
-      const res = await api.post('/api/complaints', { text, source, mobileNumber, imageUrl });
+      const res = await api.post('/api/complaints', {
+        text,
+        source,
+        mobileNumber,
+        imageUrl: JSON.stringify(imageUrl)
+      });
       setResult(res.data.complaint);
       setText('');
       setMobileNumber('');
-      setImageUrl('');
+      setImageUrl([]);
+      setImagePreview([]);
     } catch (err) {
       setError(err.response?.data?.error || 'Failed to analyze complaint');
     } finally {
@@ -66,22 +126,24 @@ const SubmitComplaint = () => {
                 />
               </div>
               <div className="space-y-6">
-                <div className="space-y-3">
-                  <label className="block font-label text-sm uppercase tracking-wider text-on-surface-variant font-semibold">Source Channel</label>
-                  <div className="relative">
-                    <select
-                      className="w-full appearance-none bg-surface-container border-none rounded-lg p-4 font-body text-on-surface focus:ring-2 focus:ring-primary/20 cursor-pointer"
-                      value={source}
-                      onChange={(e) => setSource(e.target.value)}
-                    >
-                      <option value="web">Web Portal</option>
-                      <option value="email">Email</option>
-                      <option value="call">Phone Call</option>
-                      <option value="social">Social Media</option>
-                    </select>
-                    <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+                {!isCustomer && (
+                  <div className="space-y-3">
+                    <label className="block font-label text-sm uppercase tracking-wider text-on-surface-variant font-semibold">Source Channel</label>
+                    <div className="relative">
+                      <select
+                        className="w-full appearance-none bg-surface-container border-none rounded-lg p-4 font-body text-on-surface focus:ring-2 focus:ring-primary/20 cursor-pointer"
+                        value={source}
+                        onChange={(e) => setSource(e.target.value)}
+                      >
+                        <option value="web">Web Portal</option>
+                        <option value="email">Email</option>
+                        <option value="call">Phone Call</option>
+                        <option value="social">Social Media</option>
+                      </select>
+                      <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+                    </div>
                   </div>
-                </div>
+                )}
                 <div className="space-y-3">
                   <label className="block font-label text-[10px] font-black uppercase tracking-widest text-on-surface-variant">
                     Mobile Number {isCustomer && <span className="text-error">*</span>}
@@ -96,14 +158,53 @@ const SubmitComplaint = () => {
                   />
                 </div>
                 <div className="space-y-3">
-                  <label className="block font-label text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Image Proof (Optional)</label>
-                  <input
-                    type="text"
-                    className="w-full bg-surface-container-low border-none rounded-xl p-3 text-xs font-bold text-on-surface-variant"
-                    placeholder="Paste Image URL"
-                    value={imageUrl}
-                    onChange={(e) => setImageUrl(e.target.value)}
-                  />
+                  <div className="flex justify-between items-center">
+                    <label className="block font-label text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Image Proof (Optional)</label>
+                    <span className={`text-[10px] font-black uppercase tracking-widest ${imageUrl.length >= 3 ? 'text-error' : 'text-primary'}`}>
+                      {imageUrl.length} / 3 Images
+                    </span>
+                  </div>
+                  <div className="relative group">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      onChange={handleFileChange}
+                      className="hidden"
+                      id="image-upload"
+                    />
+                    <label
+                      htmlFor="image-upload"
+                      onDragOver={handleDragOver}
+                      onDragLeave={handleDragLeave}
+                      onDrop={handleDrop}
+                      className={`flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-2xl cursor-pointer transition-all overflow-hidden ${
+                        isDragging ? 'border-primary bg-primary/5 scale-[1.02]' : 'border-outline-variant/30 bg-surface-container-lowest'
+                      } hover:bg-surface-container-low hover:border-primary/50`}
+                    >
+                      <div className="flex flex-col items-center gap-2 p-4 text-center">
+                        <span className="material-symbols-outlined text-outline text-2xl">add_a_photo</span>
+                        <p className="text-[9px] font-black uppercase tracking-widest text-outline">Add Images</p>
+                      </div>
+                    </label>
+
+                    {imagePreview.length > 0 && (
+                      <div className="grid grid-cols-4 gap-2 mt-4">
+                        {imagePreview.map((src, idx) => (
+                          <div key={idx} className="relative aspect-square group rounded-lg overflow-hidden border border-outline-variant/20">
+                            <img src={src} alt={`Preview ${idx}`} className="w-full h-full object-cover" />
+                            <button
+                              type="button"
+                              onClick={() => removeImage(idx)}
+                              className="absolute top-1 right-1 bg-error text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                            >
+                              <span className="material-symbols-outlined text-xs">close</span>
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

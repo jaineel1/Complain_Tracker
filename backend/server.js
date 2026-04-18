@@ -11,7 +11,7 @@ require('./bot'); // Initialize Telegram Bot
 const prisma = new PrismaClient();
 const app = express();
 app.use(cors());
-app.use(express.json({ limit: '10mb' }));
+app.use(express.json({ limit: '8mb' }));
 
 const ML_ENGINE_URL = process.env.ML_ENGINE_URL || 'http://localhost:8001';
 
@@ -358,6 +358,91 @@ app.put('/api/complaints/:id', authenticateToken, requireRole(['CSE', 'QA', 'MAN
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: 'Internal Server Error' });
+    }
+});
+
+app.put('/api/complaints/:id/images', authenticateToken, async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { imageUrl } = req.body; // Expecting JSON string of array
+        if (!imageUrl) return res.status(400).json({ error: 'Image data required' });
+
+        const complaint = await prisma.complaint.findUnique({ where: { id } });
+        if (!complaint) return res.status(404).json({ error: 'Complaint not found' });
+
+        // Authorization: Staff or Owner
+        const isStaff = ['CSE', 'QA', 'MANAGER', 'ADMIN'].includes(req.user.role);
+        const isOwner = complaint.userId === req.user.id;
+        if (!isStaff && !isOwner) return res.status(403).json({ error: 'Unauthorized' });
+
+        // Merge images
+        let existing = [];
+        if (complaint.imageUrl) {
+            try {
+                const parsed = JSON.parse(complaint.imageUrl);
+                existing = Array.isArray(parsed) ? parsed : [complaint.imageUrl];
+            } catch (e) {
+                existing = [complaint.imageUrl];
+            }
+        }
+
+        let incoming = [];
+        try {
+            const parsed = JSON.parse(imageUrl);
+            incoming = Array.isArray(parsed) ? parsed : [imageUrl];
+        } catch (e) {
+            incoming = [imageUrl];
+        }
+
+        const merged = [...existing, ...incoming];
+        const updated = await prisma.complaint.update({
+            where: { id },
+            data: { imageUrl: JSON.stringify(merged) }
+        });
+
+        res.json(updated);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Server error' });
+    }
+});
+
+app.delete('/api/complaints/:id/images/:index', authenticateToken, async (req, res) => {
+    try {
+        const { id, index } = req.params;
+        const idx = parseInt(index);
+
+        const complaint = await prisma.complaint.findUnique({ where: { id } });
+        if (!complaint) return res.status(404).json({ error: 'Complaint not found' });
+
+        // Authorization: Staff or Owner
+        const isStaff = ['CSE', 'QA', 'MANAGER', 'ADMIN'].includes(req.user.role);
+        const isOwner = complaint.userId === req.user.id;
+        if (!isStaff && !isOwner) return res.status(403).json({ error: 'Unauthorized' });
+
+        if (!complaint.imageUrl) return res.status(400).json({ error: 'No images to delete' });
+
+        let images = [];
+        try {
+            const parsed = JSON.parse(complaint.imageUrl);
+            images = Array.isArray(parsed) ? parsed : [complaint.imageUrl];
+        } catch (e) {
+            images = [complaint.imageUrl];
+        }
+
+        if (idx < 0 || idx >= images.length) return res.status(400).json({ error: 'Invalid image index' });
+
+        images.splice(idx, 1);
+        
+        const updated = await prisma.complaint.update({
+            where: { id },
+            data: { imageUrl: images.length > 0 ? JSON.stringify(images) : null }
+        });
+
+        res.json(updated);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Server error' });
     }
 });
 

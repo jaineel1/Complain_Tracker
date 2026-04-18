@@ -28,6 +28,10 @@ const ComplaintDetail = () => {
   const [noteText, setNoteText] = useState('');
   const [now, setNow] = useState(Date.now());
   const [saving, setSaving] = useState(false);
+  const [addingImages, setAddingImages] = useState(false);
+  const [newImages, setNewImages] = useState([]);
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [isDragging, setIsDragging] = useState(false);
   const [message, setMessage] = useState(null);
 
   const isStaff = ['CSE', 'QA', 'MANAGER', 'ADMIN'].includes(role);
@@ -51,6 +55,12 @@ const ComplaintDetail = () => {
   };
 
   useEffect(() => { load(); }, [id]);
+  useEffect(() => {
+    if (message) {
+      const timer = setTimeout(() => setMessage(null), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [message]);
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
@@ -101,6 +111,83 @@ const ComplaintDetail = () => {
     }
   };
 
+  const processFiles = async (files) => {
+    const existingCount = getImages().length;
+    if (existingCount + newImages.length + files.length > 3) {
+      setMessage({ type: 'error', text: `Maximum 3 images allowed. You already have ${existingCount + newImages.length}.` });
+      return;
+    }
+    setMessage(null);
+
+    const images = [];
+    for (const file of files) {
+      if (!file.type.startsWith('image/')) continue;
+      const reader = new FileReader();
+      const base64 = await new Promise((resolve) => {
+        reader.onloadend = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+      images.push(base64);
+    }
+    setNewImages(prev => [...prev, ...images]);
+  };
+
+  const saveNewImages = async () => {
+    if (newImages.length === 0) return;
+    setAddingImages(true);
+    setMessage(null);
+    try {
+      const res = await api.put(`/api/complaints/${id}/images`, { imageUrl: JSON.stringify(newImages) });
+      console.log('Upload success:', res.data);
+      setMessage({ type: 'success', text: 'Images added successfully!' });
+      setNewImages([]);
+      setTimeout(() => {
+        load();
+      }, 800);
+    } catch (err) {
+      console.error('Upload error:', err);
+      const errMsg = err.response?.data?.error || err.message || 'Failed to upload images';
+      setMessage({ type: 'error', text: errMsg });
+      if (err.response?.status === 413) {
+        setMessage({ type: 'error', text: 'Images are too large (Max 8MB total). Try smaller files.' });
+      }
+    } finally {
+      setAddingImages(false);
+    }
+  };
+
+  const deleteImage = async (index) => {
+    setMessage({ type: 'success', text: 'Deleting image...' });
+    try {
+      await api.delete(`/api/complaints/${id}/images/${index}`);
+      setMessage({ type: 'success', text: 'Image removed successfully' });
+      load();
+    } catch (err) {
+      console.error(err);
+      setMessage({ type: 'error', text: 'Failed to delete image' });
+    }
+  };
+
+  const handleAddImages = async (e) => {
+    const files = Array.from(e.target.files);
+    await processFiles(files);
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = () => {
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    const files = Array.from(e.dataTransfer.files);
+    processFiles(files);
+  };
+
   const addNote = async (e) => {
     e.preventDefault();
     if (!noteText.trim()) return;
@@ -110,6 +197,16 @@ const ComplaintDetail = () => {
       setNoteText('');
     } catch (err) {
       setMessage({ type: 'error', text: err.response?.data?.error || 'Could not post note' });
+    }
+  };
+
+  const getImages = () => {
+    if (!complaint.imageUrl) return [];
+    try {
+      const parsed = JSON.parse(complaint.imageUrl);
+      return Array.isArray(parsed) ? parsed : [complaint.imageUrl];
+    } catch (e) {
+      return [complaint.imageUrl];
     }
   };
 
@@ -164,11 +261,6 @@ const ComplaintDetail = () => {
         )}
       </header>
 
-      {message && (
-        <div className={`rounded-xl p-4 text-sm font-bold ${message.type === 'success' ? 'bg-secondary-container text-on-secondary-container' : 'bg-error-container text-on-error-container'}`}>
-          {message.text}
-        </div>
-      )}
 
       <div className="flex flex-col lg:grid lg:grid-cols-12 gap-8">
         <div className="lg:col-span-8 flex flex-col gap-8">
@@ -229,15 +321,203 @@ const ComplaintDetail = () => {
             </div>
           </div>
 
-          {complaint.imageUrl && (
+          {(getImages().length > 0 || newImages.length > 0) && (
             <div className="bg-white rounded-xl p-6 shadow-sm border border-outline-variant/10">
-              <h2 className="font-headline font-bold text-lg mb-4 text-on-surface flex items-center gap-2">
-                <span className="material-symbols-outlined text-primary icon-fill">image</span>
-                Visual Evidence & Proof
-              </h2>
-              <div className="rounded-2xl overflow-hidden border border-outline-variant/10 group relative">
-                <img src={complaint.imageUrl} alt="Complaint Evidence" className="w-full h-auto max-h-[500px] object-contain bg-surface-container-lowest" />
+              <div className="flex justify-between items-center mb-4">
+                <h2 className="font-headline font-bold text-lg text-on-surface flex items-center gap-2">
+                  <span className="material-symbols-outlined text-primary icon-fill">image</span>
+                  Visual Evidence & Proof
+                </h2>
+                <span className={`text-[10px] font-black uppercase tracking-widest ${getImages().length + newImages.length >= 3 ? 'text-error' : 'text-primary'}`}>
+                  {getImages().length + newImages.length} / 3 Images
+                </span>
               </div>
+
+              {message && (
+                <p className={`mb-3 font-bold text-xs animate-in fade-in duration-300 ${message.type === 'success' ? 'text-tertiary' : 'text-error'}`}>
+                  {message.text}
+                </p>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {getImages().map((img, idx) => (
+                  <div key={idx} className="rounded-2xl overflow-hidden border border-outline-variant/10 group relative shadow-sm h-[200px]">
+                    <img 
+                      src={img} 
+                      alt={`Evidence ${idx}`} 
+                      className="w-full h-full object-cover bg-surface-container-lowest cursor-pointer hover:scale-105 transition-transform" 
+                      onClick={() => setSelectedImage(img)}
+                    />
+                    <button
+                      onClick={(e) => { e.stopPropagation(); deleteImage(idx); }}
+                      className="absolute top-2 right-2 bg-error text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+                    >
+                      <span className="material-symbols-outlined text-[14px]">delete</span>
+                    </button>
+                  </div>
+                ))}
+                
+                {/* Previews of new images to be uploaded */}
+                {newImages.map((src, idx) => (
+                  <div key={`new-${idx}`} className="rounded-2xl overflow-hidden border-2 border-primary/30 group relative shadow-sm h-[200px] opacity-70">
+                    <img src={src} alt="New Preview" className="w-full h-full object-cover bg-surface-container-lowest" />
+                    <div className="absolute inset-0 bg-primary/10 flex items-center justify-center">
+                      <span className="bg-primary text-white text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-widest">Pending Save</span>
+                    </div>
+                    <button
+                      onClick={() => setNewImages(prev => prev.filter((_, i) => i !== idx))}
+                      className="absolute top-2 right-2 bg-error text-white rounded-full p-1.5 shadow-lg"
+                    >
+                      <span className="material-symbols-outlined text-sm">close</span>
+                    </button>
+                  </div>
+                ))}
+
+                {/* Add More Images Button */}
+                {(getImages().length + newImages.length < 3) && (
+                  <div className="relative group h-[200px]">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      onChange={handleAddImages}
+                      className="hidden"
+                      id="add-more-images"
+                      disabled={addingImages}
+                    />
+                    <label
+                      htmlFor="add-more-images"
+                      onDragOver={handleDragOver}
+                      onDragLeave={handleDragLeave}
+                      onDrop={handleDrop}
+                      className={`flex flex-col items-center justify-center w-full h-full border-2 border-dashed rounded-2xl cursor-pointer transition-all ${
+                        isDragging ? 'border-primary bg-primary/5 scale-[1.02]' : 'border-outline-variant/30 bg-surface-container-lowest'
+                      } hover:bg-surface-container-low hover:border-primary/50 ${addingImages ? 'opacity-50 cursor-wait' : ''}`}
+                    >
+                      <div className="flex flex-col items-center gap-2 p-4 text-center">
+                        <span className={`material-symbols-outlined text-outline text-3xl ${addingImages ? 'animate-spin' : ''}`}>
+                          {addingImages ? 'sync' : 'add_a_photo'}
+                        </span>
+                        <p className="text-[10px] font-black uppercase tracking-widest text-outline">
+                          {addingImages ? 'Uploading...' : `Add More (${3 - (getImages().length + newImages.length)} left)`}
+                        </p>
+                      </div>
+                    </label>
+                  </div>
+                )}
+              </div>
+
+              {newImages.length > 0 && (
+                <div className="mt-6 flex justify-end">
+                  <button
+                    onClick={saveNewImages}
+                    disabled={addingImages}
+                    className="bg-primary text-white px-6 py-3 rounded-xl font-bold text-sm flex items-center gap-2 hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20"
+                  >
+                    <span className="material-symbols-outlined text-[20px]">
+                      {addingImages ? 'sync' : 'cloud_upload'}
+                    </span>
+                    {addingImages ? 'Saving Images...' : `Upload ${newImages.length} New Images`}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* If NO images exist yet */}
+          {getImages().length === 0 && newImages.length === 0 && (isStaff || complaint.userId === user?.id) && (
+            <div className="bg-white rounded-xl p-6 shadow-sm border border-outline-variant/10">
+              <div className="flex justify-between items-center mb-4">
+                <h2 className="font-headline font-bold text-lg text-on-surface flex items-center gap-2">
+                  <span className="material-symbols-outlined text-primary icon-fill">image</span>
+                  Add Visual Evidence
+                </h2>
+                <span className="text-[10px] font-black uppercase tracking-widest text-primary">0 / 3 Images</span>
+              </div>
+              
+              {message && (
+                <p className={`mb-3 font-bold text-xs animate-in fade-in duration-300 ${message.type === 'success' ? 'text-tertiary' : 'text-error'}`}>
+                  {message.text}
+                </p>
+              )}
+
+              <div className="relative group h-40">
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={handleAddImages}
+                  className="hidden"
+                  id="first-images"
+                  disabled={addingImages}
+                />
+                <label
+                  htmlFor="first-images"
+                  onDragOver={handleDragOver}
+                  onDragLeave={handleDragLeave}
+                  onDrop={handleDrop}
+                  className={`flex flex-col items-center justify-center w-full h-full border-2 border-dashed rounded-2xl cursor-pointer transition-all ${
+                    isDragging ? 'border-primary bg-primary/5 scale-[1.02]' : 'border-outline-variant/30 bg-surface-container-lowest'
+                  } hover:bg-surface-container-low hover:border-primary/50 ${addingImages ? 'opacity-50 cursor-wait' : ''}`}
+                >
+                  <div className="flex flex-col items-center gap-2 p-4 text-center">
+                    <span className={`material-symbols-outlined text-outline text-4xl ${addingImages ? 'animate-spin' : ''}`}>
+                      {addingImages ? 'sync' : 'add_a_photo'}
+                    </span>
+                    <p className="text-xs font-black uppercase tracking-widest text-outline">
+                      {addingImages ? 'Uploading...' : 'Upload Evidence Photos'}
+                    </p>
+                  </div>
+                </label>
+              </div>
+            </div>
+          )}
+
+          {/* If NO images exist yet but some are picked */}
+          {getImages().length === 0 && newImages.length > 0 && (
+            <div className="bg-white rounded-xl p-6 shadow-sm border border-outline-variant/10">
+              <div className="flex justify-between items-center mb-4">
+                <h2 className="font-headline font-bold text-lg text-on-surface flex items-center gap-2">
+                  <span className="material-symbols-outlined text-primary icon-fill">image</span>
+                  Confirm Evidence Upload
+                </h2>
+                <span className={`text-[10px] font-black uppercase tracking-widest ${newImages.length >= 3 ? 'text-error' : 'text-primary'}`}>
+                  {newImages.length} / 3 Images
+                </span>
+              </div>
+
+              {message && (
+                <p className={`mb-3 font-bold text-xs animate-in fade-in duration-300 ${message.type === 'success' ? 'text-tertiary' : 'text-error'}`}>
+                  {message.text}
+                </p>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                {newImages.map((src, idx) => (
+                  <div key={idx} className="rounded-2xl overflow-hidden border-2 border-primary/30 group relative shadow-sm h-[200px]">
+                    <img src={src} alt="New Preview" className="w-full h-full object-cover" />
+                    <button
+                      onClick={() => setNewImages(prev => prev.filter((_, i) => i !== idx))}
+                      className="absolute top-2 right-2 bg-error text-white rounded-full p-1.5 shadow-lg"
+                    >
+                      <span className="material-symbols-outlined text-sm">close</span>
+                    </button>
+                  </div>
+                ))}
+                {(getImages().length + newImages.length < 3) && (
+                  <label htmlFor="add-more-images-empty" className="border-2 border-dashed border-outline-variant/30 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:bg-surface-container-low transition-all h-[200px]">
+                    <input type="file" multiple accept="image/*" id="add-more-images-empty" className="hidden" onChange={handleAddImages} />
+                    <span className="material-symbols-outlined text-outline">add</span>
+                  </label>
+                )}
+              </div>
+              <button
+                onClick={saveNewImages}
+                disabled={addingImages}
+                className="w-full bg-primary text-white py-4 rounded-2xl font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:scale-[1.01] transition-all"
+              >
+                {addingImages ? 'Processing...' : `Upload ${newImages.length} Evidence Images`}
+              </button>
             </div>
           )}
         </div>
@@ -359,6 +639,29 @@ const ComplaintDetail = () => {
           </div>
         </div>
       </div>
+
+      {/* Image Preview Modal */}
+      {selectedImage && (
+        <div 
+          className="fixed inset-0 bg-black/90 z-[999] flex items-center justify-center p-4 md:p-10 cursor-zoom-out animate-in fade-in zoom-in duration-200"
+          onClick={() => setSelectedImage(null)}
+        >
+          <div className="relative max-w-5xl w-full h-full flex items-center justify-center">
+            <img 
+              src={selectedImage} 
+              alt="Full Preview" 
+              className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            />
+            <button 
+              className="absolute top-0 right-0 m-4 bg-white/10 hover:bg-white/20 text-white p-2 rounded-full transition-colors"
+              onClick={() => setSelectedImage(null)}
+            >
+              <span className="material-symbols-outlined">close</span>
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -107,9 +107,11 @@ const Dashboard = () => {
             <h3 className="font-headline font-black text-2xl text-on-surface tracking-tight">
               {isCustomer ? 'My Recent Complaints' : 'System Wide Stream'}
             </h3>
-            <Link to={isCustomer ? "/" : "/complaints"} className="text-primary hover:underline text-xs font-black uppercase tracking-widest flex items-center gap-2">
-              {isCustomer ? 'Submit New' : 'Explore History'} <span className="material-symbols-outlined text-[18px]">arrow_forward_ios</span>
-            </Link>
+            {!isCustomer && (
+              <Link to="/complaints" className="text-primary hover:underline text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                Explore History <span className="material-symbols-outlined text-[18px]">arrow_forward_ios</span>
+              </Link>
+            )}
           </div>
 
           <div className="space-y-4">
